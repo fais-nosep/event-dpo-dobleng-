@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Keamanan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            user-select: none;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            z-index: 1;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 20px #ff0000;
+            border: 2px solid #ff0000;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        
+        .form-container {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #fff;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background-color: #cc0000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .warning-message {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+            animation: blink 1s infinite;
+        }
+        
+        .threat-message {
+            background-color: #300000;
+            border: 2px solid #ff0000;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.4;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .countdown {
+            font-size: 28px;
+            margin: 20px 0;
+            color: #ff0000;
+            font-weight: bold;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .audio-control {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ff0000;
+        }
+        
+        .audio-control button {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0;
+        }
+        
+        .flashing-text {
+            animation: flash 0.5s infinite;
+            font-weight: bold;
+            color: #ff0000;
+        }
+        
+        @keyframes flash {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .virus {
+            position: absolute;
+            color: #ff0000;
+            font-size: 24px;
+            animation: float 10s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Element - Autoplay -->
+    <audio id="scaryAudio" autoplay loop>
+        <source src="https://h.top4top.io/m_3618vuttt0.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Audio Control -->
+    <div class="audio-control">
+        <button onclick="toggleAudio()" id="audioToggle">🔇 MATIKAN SUARA</button>
+    </div>
+    
+    <!-- Virus Animation Container -->
+    <div id="virusContainer"></div>
+    
+    <!-- Form Page -->
+    <div class="container" id="formPage">
+        <h1>FORMULIR VERIFIKASI KEAMANAN</h1>
+        <p>Isi formulir berikut untuk melanjutkan</p>
+        
+        <div class="form-container">
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Alamat Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <button type="submit">VERIFIKASI SEKARANG</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Hacked Page -->
+    <div class="container hidden" id="hackedPage">
+        <div class="warning-message">
+            ⚠ PERINGATAN! SISTEM KEHIDUPAN ANDA TELAH DIREBUT! ⚠
+        </div>
+        
+        <div class="threat-message">
+            <div class="flashing-text">HP ANDA AKAN KAMI SADAP DALAM WAKTU 10 MENIT</div>
+            <br>
+            JIKA HP ANDA TIDAK INGIN DI SADAP OLEH MAS DOBLENG<br>
+            <br>
+            <div class="flashing-text" style="font-size: 20px;">
+                SEGERA TRANSFER KE REKENING DANA<br>
+                MAS DOBLENG<br>
+                085716768185
+            </div>
+            <br>
+            SEGERA!
+        </div>
+        
+        <div class="countdown" id="countdown">600</div>
+        
+        <div style="color: #ff0000; margin-top: 15px;">
+            Waktu tersisa sebelum penyadapan dimulai...
+        </div>
+    </div>
+
+    <script>
+        // Variabel global
+        let audioPlaying = true;
+        let virusInterval;
+
+        // Fungsi untuk memulai audio
+        function startAudio() {
+            const audio = document.getElementById('scaryAudio');
+            
+            // Coba putar audio dengan autoplay
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Audio berhasil diputar
+                    audioPlaying = true;
+                    console.log('Audio started successfully');
+                }).catch(error => {
+                    // Audio gagal diputar, coba lagi dengan interaksi user
+                    console.log('Autoplay prevented, waiting for user interaction');
+                    
+                    // Tambah event listener untuk interaksi pertama
+                    document.body.addEventListener('click', startAudioOnInteraction, { once: true });
+                });
+            }
+        }
+
+        function startAudioOnInteraction() {
+            const audio = document.getElementById('scaryAudio');
+            
+            audio.play().then(() => {
+                audioPlaying = true;
+                console.log('Audio started after user interaction');
+            }).catch(error => {
+                console.log('Failed to play audio even after interaction');
+            });
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById('scaryAudio');
+            const toggleButton = document.getElementById('audioToggle');
+            
+            if (audioPlaying) {
+                audio.pause();
+                audioPlaying = false;
+                toggleButton.textContent = '🔈 NYALAKAN SUARA';
+            } else {
+                audio.play();
+                audioPlaying = true;
+                toggleButton.textContent = '🔇 MATIKAN SUARA';
+            }
+        }
+
+        // Fungsi untuk membuat animasi virus
+        function createVirusAnimation() {
+            const virusContainer = document.getElementById('virusContainer');
+            const virusCount = 15;
+            
+            for (let i = 0; i < virusCount; i++) {
+                setTimeout(() => {
+                    const virus = document.createElement('div');
+                    virus.className = 'virus';
+                    virus.textContent = '☠';
+                    virus.style.left = Math.random() * 100 + 'vw';
+                    virus.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                    virus.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    virusContainer.appendChild(virus);
+                    
+                    // Hapus virus setelah animasi selesai
+                    setTimeout(() => {
+                        if (virus.parentNode) {
+                            virus.remove();
+                        }
+                    }, 15000);
+                }, i * 500);
+            }
+        }
+
+        // Form submission
+        document.getElementById('verificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Tampilkan halaman hacked
+            document.getElementById('formPage').classList.add('hidden');
+            document.getElementById('hackedPage').classList.remove('hidden');
+            
+            // Mulai animasi virus
+            createVirusAnimation();
+            virusInterval = setInterval(createVirusAnimation, 15000);
+            
+            // Mulai countdown (10 menit = 600 detik)
+            startCountdown();
+        });
+        
+        function startCountdown() {
+            let count = 600; // 10 menit dalam detik
+            const countdownElement = document.getElementById('countdown');
+            
+            const countdownInterval = setInterval(() => {
+                count--;
+                
+                // Format menit:detik
+                const minutes = Math.floor(count / 60);
+                const seconds = count % 60;
+                countdownElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "00:00";
+                    countdownElement.style.color = "#ff0000";
+                    countdownElement.style.animation = "blink 0.3s infinite";
+                    
+                    // Tampilkan pesan akhir
+                    document.querySelector('.threat-message').innerHTML = 
+                        '<div class="flashing-text">PENYADAPAN DIMULAI!<br>SEGERA TRANSFER UNTUK MENGHEMAT DATA ANDA!</div>';
+                }
+            }, 1000);
+        }
+
+        // Mulai audio saat halaman dimuat
+        window.addEventListener('load', function() {
+            startAudio();
+        });
+
+        // Blokir klik kanan
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Blokir beberapa shortcut keyboard
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'r' || e.key === 'R')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
